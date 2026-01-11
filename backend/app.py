@@ -22,6 +22,8 @@ REQUEST_COUNT = Counter(
 )
 
 @app.route("/api/system")
+
+
 def system_metrics():
     REQUEST_COUNT.inc()
 
@@ -37,6 +39,8 @@ def system_metrics():
     })
 
 @app.route("/metrics")
+
+
 def metrics():
     return Response(generate_latest(), mimetype=CONTENT_TYPE_LATEST)
 
